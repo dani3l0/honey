@@ -28,6 +28,7 @@ docker run -p 4173:4173 -v /path/to/config:/app/dist/config ghcr.io/dani3l0/hone
 ```
 
 - `-p 4173:4173` - exposes HTTP port to your machine
+- Behind a reverse proxy, add `-e __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=dashboard.example.org` to the Docker options. Replace the example with your dashboard hostname, without a scheme or port.
 - `-v /path/to/config:/app/dist/config` - mounts config directory to your local filesystem, missing config files will be created automatically
 
 If you have custom icons or background images, you can freely put them in `config` dir.
@@ -88,6 +89,8 @@ Example:
 ## 🛠️ Development
 
 honey is built on top of [Vite.js](https://vitejs.dev/). This tool allows faster development and offers various optimizations.
+
+Use Node.js 20.19+ or 22.12+ for Vite 7.
 
 How to prepare a development environment:
 
